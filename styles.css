@@ -1,3 +1,6 @@
+#videoGrid,
+.video-grid {
+  display: none !important;
 :root {
   --bg: #07080b;
   --bg-alt: #0c0e14;
