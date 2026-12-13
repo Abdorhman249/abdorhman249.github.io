@@ -5,10 +5,449 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Abdulrahman Hamid (Abdorhman Al-Shekh) — Creative Media Specialist, Brand Architect, Visual Storyteller & Organic Social Media Strategist." />
   <title>عبد الرحمن حامد | أخصائي الإعلام الإبداعي</title>
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="عبد الرحمن حامد | أخصائي الإعلام الإبداعي" />
+  <meta property="og:description" content="خبرة +8 سنوات في الهوية البصرية، التصوير التوثيقي، وإدارة السوشيال ميديا — 14.6M مشاهدة عضوية في 3 أشهر." />
+  <meta property="og:image" content="assets/portrait-hero.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' font-family='Arial' font-weight='700' fill='%23eab308'%3Eع%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800;900&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=3" />
+
+  <style>
+    /* === Custom Video Player & Social Links (Dark/Light Adaptive) === */
+    :root {
+      --custom-surface: rgba(24, 24, 28, 0.9);
+      --custom-modal-bg: #121215;
+      --custom-border: rgba(255, 255, 255, 0.1);
+      --custom-gold: #eab308;
+      --custom-gold-glow: rgba(234, 179, 8, 0.35);
+      --custom-text: #f4f4f5;
+      --custom-muted: #a1a1aa;
+    }
+
+    body:not(.theme-dark),
+    body.theme-light {
+      --custom-surface: #ffffff;
+      --custom-modal-bg: #ffffff;
+      --custom-border: rgba(0, 0, 0, 0.1);
+      --custom-text: #18181b;
+      --custom-muted: #52525b;
+    }
+
+    /* Social Media Bars */
+    .social-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .social-bar-label {
+      font-size: 0.84rem;
+      color: var(--custom-muted);
+      margin-inline-end: 0.25rem;
+    }
+
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--custom-surface);
+      border: 1px solid var(--custom-border);
+      color: var(--custom-text);
+      text-decoration: none;
+      transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--custom-gold);
+      color: var(--custom-gold);
+      box-shadow: 0 6px 18px var(--custom-gold-glow);
+    }
+
+    .social-icon-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .contact-social-box {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--custom-border);
+    }
+
+    .contact-social-title {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--custom-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: var(--custom-surface);
+      border: 1px solid var(--custom-border);
+      color: var(--custom-text);
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-pill:hover {
+      border-color: var(--custom-gold);
+      color: var(--custom-gold);
+      transform: translateY(-1px);
+    }
+
+    .social-pill svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Video Grid */
+    .vid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .vid-grid { grid-template-columns: 1fr; }
+    }
+
+    .vid-card {
+      background: var(--custom-surface);
+      border: 1px solid var(--custom-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .vid-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(234, 179, 8, 0.55);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .vid-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #09090b;
+      overflow: hidden;
+    }
+
+    .vid-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease, filter 0.3s ease;
+    }
+
+    .vid-card:hover .vid-thumb-wrap img {
+      transform: scale(1.04);
+      filter: brightness(0.75);
+    }
+
+    .vid-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(12, 12, 14, 0.82);
+      backdrop-filter: blur(6px);
+      color: var(--custom-gold);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .vid-play-btn {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--custom-gold);
+      background: rgba(18, 18, 21, 0.8);
+      color: var(--custom-gold);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .vid-card:hover .vid-play-btn {
+      transform: scale(1.1);
+      background: var(--custom-gold);
+      color: #09090b;
+      box-shadow: 0 0 24px var(--custom-gold-glow);
+    }
+
+    .vid-card-body {
+      padding: 1.1rem 1.25rem;
+    }
+
+    .vid-card-body h4 {
+      margin: 0 0 0.35rem;
+      color: var(--custom-text);
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .vid-card-body p {
+      margin: 0;
+      color: var(--custom-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Video Modal */
+    .vid-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .vid-modal.is-open {
+      display: flex;
+    }
+
+    .vid-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 7, 0.86);
+      backdrop-filter: blur(8px);
+    }
+
+    .vid-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      background: var(--custom-modal-bg);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      animation: vidPopIn 0.22s ease-out;
+    }
+
+    @keyframes vidPopIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .vid-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--custom-border);
+    }
+
+    .vid-modal-meta-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .vid-modal-tag {
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--custom-gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .vid-modal-header h3 {
+      margin: 0;
+      color: var(--custom-text);
+      font-size: 1.08rem;
+    }
+
+    .vid-modal-close {
+      background: transparent;
+      border: 1px solid var(--custom-border);
+      color: var(--custom-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .vid-modal-close:hover {
+      border-color: var(--custom-gold);
+      color: var(--custom-gold);
+    }
+
+    .vid-player-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .vid-player-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .vid-modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      border-top: 1px solid var(--custom-border);
+      background: var(--custom-surface);
+    }
+
+    .vid-modal-details {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--custom-muted);
+    }
+
+    .vid-modal-details strong { color: var(--custom-text); }
+    .vid-modal-details em { font-style: normal; color: var(--custom-gold); }
+
+    .vid-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .vid-nav-btn, .vid-yt-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .vid-nav-btn {
+      background: transparent;
+      border: 1px solid var(--custom-border);
+      color: var(--custom-text);
+    }
+
+    .vid-nav-btn:hover {
+      border-color: var(--custom-gold);
+      color: var(--custom-gold);
+    }
+
+    .vid-counter {
+      color: var(--custom-muted);
+      font-size: 0.85rem;
+      padding: 0 0.25rem;
+    }
+
+    .vid-yt-btn {
+      background: var(--custom-gold);
+      color: #09090b;
+      font-weight: 700;
+      border: 1px solid var(--custom-gold);
+    }
+
+    .vid-yt-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 999;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--custom-surface);
+      border: 1.5px solid var(--custom-gold);
+      color: var(--custom-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      text-decoration: none;
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+
+    .wa-float-btn:hover {
+      transform: scale(1.08);
+      background: var(--custom-gold);
+      color: #09090b;
+    }
+
+    .wa-float-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    /* === Merge additions: accessibility & polish === */
+    .vid-card:focus-visible, .social-icon-btn:focus-visible, .social-pill:focus-visible,
+    .wa-float-btn:focus-visible, .vid-nav-btn:focus-visible, .vid-yt-btn:focus-visible,
+    .vid-modal-close:focus-visible {
+      outline: 2px solid var(--custom-gold);
+      outline-offset: 3px;
+    }
+    .vid-modal-box { max-height: 96vh; overflow-y: auto; }
+    @media (max-width: 600px) {
+      .wa-float-btn { bottom: 16px; left: 14px; width: 46px; height: 46px; }
+      .vid-modal-footer { flex-direction: column; align-items: stretch; }
+      .vid-modal-actions { flex-wrap: wrap; justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vid-card, .vid-thumb-wrap img, .vid-play-btn, .social-icon-btn, .wa-float-btn, .vid-modal-box {
+        transition: none !important; animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="theme-dark">
   <!-- Scroll Progress Bar -->
@@ -111,6 +550,15 @@
               <span class="chip-value" dir="ltr">+249-912829770</span>
               <span class="copy-tag" data-i18n="common.copy">نسخ</span>
             </button>
+          </div>
+
+          <div class="social-bar" aria-label="حسابات التواصل الاجتماعي">
+            <span class="social-bar-label">تابعني:</span>
+            <a href="https://www.behance.net/abdorhmanhamid" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Behance" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg></a>
+            <a href="https://www.linkedin.com/in/abdorhman-hamid-331b0622b" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+            <a href="https://www.facebook.com/profile.php?id=100008069701110&mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+            <a href="https://www.tiktok.com/@abdorhmanhamid7" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+            <a href="https://wa.me/249912829770" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg></a>
           </div>
         </div>
 
@@ -259,7 +707,88 @@
               <h3 class="subsection-title" data-i18n="video.title">الأفلام الوثائقية والحملات المرئية</h3>
             </div>
           </div>
-          <div class="video-grid" id="videoGrid"></div>
+          <div class="video-grid" id="videoGrid" hidden aria-hidden="true"></div>
+          <div class="vid-grid" id="customVideoGrid">
+            <!-- فيديو 1 -->
+            <article class="vid-card" tabindex="0" role="button"
+              data-youtube-id="5xesXmbPjx4"
+              data-title="عطاء بلا حدود — من أجل الإنسان.. أينما كان"
+              data-category="فيلم وثائقي"
+              data-client="عمل إنساني"
+              data-role="تصوير وإخراج ومونتاج">
+              <div class="vid-thumb-wrap">
+                <img src="https://i.ytimg.com/vi/5xesXmbPjx4/hqdefault.jpg" alt="عطاء بلا حدود — من أجل الإنسان.. أينما كان" loading="lazy" />
+                <span class="vid-badge">فيلم وثائقي</span>
+                <button class="vid-play-btn" type="button" tabindex="-1" aria-label="تشغيل فيديو عطاء بلا حدود">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <div class="vid-card-body">
+                <h4>عطاء بلا حدود</h4>
+                <p>من أجل الإنسان.. أينما كان</p>
+              </div>
+            </article>
+
+            <!-- فيديو 2 -->
+            <article class="vid-card" tabindex="0" role="button"
+              data-youtube-id="w-tzSFd6Fqw"
+              data-title="رشا ناصر عبد الفضيل — متعافية من سرطان الثدي"
+              data-category="قصة ملهمة"
+              data-client="توثيق إنساني"
+              data-role="إخراج ومونتاج">
+              <div class="vid-thumb-wrap">
+                <img src="https://i.ytimg.com/vi/w-tzSFd6Fqw/hqdefault.jpg" alt="رشا ناصر عبد الفضيل — متعافية من سرطان الثدي" loading="lazy" />
+                <span class="vid-badge">قصة ملهمة</span>
+                <button class="vid-play-btn" type="button" tabindex="-1" aria-label="تشغيل فيديو رشا ناصر عبد الفضيل">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <div class="vid-card-body">
+                <h4>رشا ناصر عبد الفضيل</h4>
+                <p>متعافية من سرطان الثدي</p>
+              </div>
+            </article>
+
+            <!-- فيديو 3 — تنبيه: نفس معرّف يوتيوب الخاص بالفيديو 1 (5xesXmbPjx4). استبدله بمعرّف الفيديو الصحيح -->
+            <article class="vid-card" tabindex="0" role="button"
+              data-youtube-id="5xesXmbPjx4"
+              data-title="تجهيز وجبات لمستشفى النو — وجبة صحية متكاملة"
+              data-category="توثيق ميداني"
+              data-client="مبادرة مجتمعية"
+              data-role="تصوير ومونتاج">
+              <div class="vid-thumb-wrap">
+                <img src="https://i.ytimg.com/vi/5xesXmbPjx4/hqdefault.jpg" alt="تجهيز وجبات لمستشفى النو — وجبة صحية متكاملة" loading="lazy" />
+                <span class="vid-badge">توثيق ميداني</span>
+                <button class="vid-play-btn" type="button" tabindex="-1" aria-label="تشغيل فيديو تجهيز وجبات لمستشفى النو">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <div class="vid-card-body">
+                <h4>تجهيز وجبات لمستشفى النو</h4>
+                <p>وجبة صحية متكاملة</p>
+              </div>
+            </article>
+
+            <!-- فيديو 4 -->
+            <article class="vid-card" tabindex="0" role="button"
+              data-youtube-id="so0FAA1wsGo"
+              data-title="فيديو الاستشارة الطبية"
+              data-category="حملة توعوية"
+              data-client="قطاع صحي"
+              data-role="إنتاج ومونتاج">
+              <div class="vid-thumb-wrap">
+                <img src="https://i.ytimg.com/vi/so0FAA1wsGo/hqdefault.jpg" alt="فيديو الاستشارة الطبية" loading="lazy" />
+                <span class="vid-badge">حملة توعوية</span>
+                <button class="vid-play-btn" type="button" tabindex="-1" aria-label="تشغيل فيديو الاستشارة الطبية">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <div class="vid-card-body">
+                <h4>فيديو الاستشارة الطبية</h4>
+                <p>الاستشارات الطبية الرقمية</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -374,6 +903,16 @@
                 <span class="action-hint" data-i18n="contact.callNow">اتصال مباشر</span>
               </a>
             </div>
+            <div class="contact-social-box">
+              <span class="contact-social-title">منصات التواصل والأعمال:</span>
+              <div class="contact-social-pills">
+                <a href="https://www.behance.net/abdorhmanhamid" target="_blank" rel="noopener noreferrer" class="social-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg> <span>Behance</span></a>
+                <a href="https://www.linkedin.com/in/abdorhman-hamid-331b0622b" target="_blank" rel="noopener noreferrer" class="social-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> <span>LinkedIn</span></a>
+                <a href="https://www.facebook.com/profile.php?id=100008069701110&mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer" class="social-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg> <span>Facebook</span></a>
+                <a href="https://www.tiktok.com/@abdorhmanhamid7" target="_blank" rel="noopener noreferrer" class="social-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg> <span>TikTok</span></a>
+                <a href="https://wa.me/249912829770" target="_blank" rel="noopener noreferrer" class="social-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg> <span>WhatsApp</span></a>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -426,7 +965,16 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p data-i18n="footer.copy">© 2026 عبد الرحمن حامد (@abdorhmnhamid) — جميع الحقوق محفوظة.</p>
+      <div class="footer-social" aria-label="روابط التواصل">
+        <a href="https://www.behance.net/abdorhmanhamid" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Behance" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg></a>
+        <a href="https://www.linkedin.com/in/abdorhman-hamid-331b0622b" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=100008069701110&mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+        <a href="https://www.tiktok.com/@abdorhmanhamid7" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+        <a href="https://wa.me/249912829770" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg></a>
+      </div>
       <div class="footer-right">
+        <p class="footer-note" data-i18n="footer.note">بُني خصيصاً من ملف البروفايل الإبداعي 2026</p>
+        <a href="admin.html" class="footer-admin-link" data-i18n="footer.admin">لوحة التحكم (CMS)</a>
       </div>
     </div>
   </footer>
@@ -457,7 +1005,119 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
+
+  <!-- Floating WhatsApp Quick Contact -->
+  <a href="https://wa.me/249912829770" target="_blank" rel="noopener noreferrer" class="wa-float-btn" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.13.66-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38Z"/></svg>
+  </a>
+
+  <!-- Interactive YouTube Video Modal -->
+  <div id="videoModal" class="vid-modal" aria-hidden="true" role="dialog" aria-modal="true" dir="rtl">
+    <div class="vid-modal-backdrop" data-close-vid-modal></div>
+    <div class="vid-modal-box">
+      <div class="vid-modal-header">
+        <div class="vid-modal-meta-top">
+          <span id="vidModalCategory" class="vid-modal-tag"></span>
+          <h3 id="vidModalTitle"></h3>
+        </div>
+        <button type="button" class="vid-modal-close" data-close-vid-modal aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="vid-player-frame">
+        <iframe id="vidModalIframe"
+          src=""
+          title="مشغل الفيديو"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="vid-modal-footer">
+        <div class="vid-modal-details">
+          <span><strong>التصنيف:</strong> <em id="vidModalClient"></em></span>
+          <span><strong>الدور:</strong> <em id="vidModalRole"></em></span>
+        </div>
+        <div class="vid-modal-actions">
+          <button type="button" id="prevVideoBtn" class="vid-nav-btn">السابق</button>
+          <span id="videoCounter" class="vid-counter">1 / 4</span>
+          <button type="button" id="nextVideoBtn" class="vid-nav-btn">التالي</button>
+          <a id="vidModalYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="vid-yt-btn">
+            مشاهدة على يوتيوب ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = Array.from(document.querySelectorAll("#customVideoGrid .vid-card"));
+      const modal = document.getElementById("videoModal");
+      if (!cards.length || !modal) return;
+
+      const iframe = document.getElementById("vidModalIframe");
+      const modalTitle = document.getElementById("vidModalTitle");
+      const modalCategory = document.getElementById("vidModalCategory");
+      const modalClient = document.getElementById("vidModalClient");
+      const modalRole = document.getElementById("vidModalRole");
+      const modalYoutubeLink = document.getElementById("vidModalYoutubeLink");
+      const videoCounter = document.getElementById("videoCounter");
+      const prevBtn = document.getElementById("prevVideoBtn");
+      const nextBtn = document.getElementById("nextVideoBtn");
+
+      let currentIndex = 0;
+
+      function openVideo(index) {
+        currentIndex = (index + cards.length) % cards.length;
+        const card = cards[currentIndex];
+        const ytId = card.dataset.youtubeId;
+
+        modalTitle.textContent = card.dataset.title;
+        modalCategory.textContent = card.dataset.category;
+        modalClient.textContent = card.dataset.client;
+        modalRole.textContent = card.dataset.role;
+        videoCounter.textContent = `${currentIndex + 1} / ${cards.length}`;
+        modalYoutubeLink.href = `https://www.youtube.com/watch?v=${ytId}`;
+        iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+
+        modal.classList.add("is-open");
+        modal.querySelector(".vid-modal-close").focus();
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeVideo() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        iframe.src = "";
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+
+      let lastFocus = null;
+      cards.forEach((card, idx) => {
+        card.addEventListener("click", () => { lastFocus = card; openVideo(idx); });
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lastFocus = card; openVideo(idx); }
+        });
+      });
+
+      prevBtn.addEventListener("click", () => openVideo(currentIndex - 1));
+      nextBtn.addEventListener("click", () => openVideo(currentIndex + 1));
+
+      modal.querySelectorAll("[data-close-vid-modal]").forEach((el) => {
+        el.addEventListener("click", closeVideo);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeVideo();
+        if (e.key === "ArrowLeft") openVideo(currentIndex + 1);
+        if (e.key === "ArrowRight") openVideo(currentIndex - 1);
+      });
+    });
+  </script>
 </body>
 </html>
