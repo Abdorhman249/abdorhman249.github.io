@@ -395,52 +395,8 @@ window.PORTFOLIO_DATA = {
     { id: "sup-6", cat: "supply", title: { ar: "قسم الإمدادات باليونيسف", en: "From UNICEF Supply Division" }, src: "assets/photo-sup-6.jpg", caption: { ar: "تكوين بصري درامي يبرز شعار قسم الإمداد العالمي.", en: "Clean geometric framing spotlighting UNICEF Supply Division." } }
   ],
 
-  videos: [
-    {
-      id: "vid-1",
-      client: { ar: "منظمة هيومن أبيل — Human Appeal", en: "Human Appeal" },
-      title: { ar: "عطاء بلا حدود — من أجل الإنسان.. أينما كان", en: "Giving Without Borders — For Humanity Everywhere" },
-      src: "assets/video-ha-giving.jpg",
-      role: { ar: "تصوير وإخراج ومونتاج وثائقي قصير", en: "Documentary Filming, Directing & Editing" },
-      desc: {
-        ar: "فيلم ميداني إنساني يستعرض جهود الإغاثة الميدانية بتكوين بصري سينمائي وإيقاع مؤثر (يتضمن رمز QR للمشاهدة المباشرة).",
-        en: "Field humanitarian documentary capturing relief operations with dramatic color grading and scannable QR video link."
-      }
-    },
-    {
-      id: "vid-2",
-      client: { ar: "قصة ملهمة — وثائقي طبي", en: "Survivor Documentary" },
-      title: { ar: "رشا ناصر عبد الفضيل — متعافية من سرطان الثدي", en: "Rasha Nasser — Breast Cancer Survivor Story" },
-      src: "assets/video-rasha-story.jpg",
-      role: { ar: "إنتاج قصة إنسانية، إضاءة ومقابلة", en: "Human-Interest Story, Lighting & Interview" },
-      desc: {
-        ar: "قصة نجاح وأمل مؤثرة ترفع الوعي بأهمية الكشف المبكر والقدرة على التعافي.",
-        en: "Intimate survivor portrait interview inspiring early-detection awareness and community hope."
-      }
-    },
-    {
-      id: "vid-3",
-      client: { ar: "مستشفى النو × Human Appeal", en: "Al-Nau Hospital × Human Appeal" },
-      title: { ar: "تجهيز وجبات لمستشفى النو — وجبة صحية متكاملة", en: "Daily Nutrition Meals for Al-Nau Hospital" },
-      src: "assets/video-alnau-meals.jpg",
-      role: { ar: "تغطية ميدانية وإنتاج ريلز التفاعل", en: "Field Production & Impact Reel" },
-      desc: {
-        ar: "توثيق مبادرة إطعام المرضى والكوادر الطبية بوجبات متكاملة تعكس قيمة العطاء المستمر.",
-        en: "Fast-paced visual reel highlighting coordinated daily meals supporting hospital patients."
-      }
-    },
-    {
-      id: "vid-4",
-      client: { ar: "الاستشارات الطبية الرقمية", en: "Telemedicine Awareness Campaign" },
-      title: { ar: "استشارات طبية مجانية مع كادر طبي مختص عبر الماسنجر", en: "Free Medical Consultations via Messenger" },
-      src: "assets/video-medical-consult.jpg",
-      role: { ar: "كتابة السيناريو والإخراج التوضيحي", en: "Scriptwriting & Explainer Video Production" },
-      desc: {
-        ar: "مقطع توعوي يشرح آلية التواصل السريع مع الأطباء المتخصصين لتلقي الاستشارة الصحية الآمنة.",
-        en: "Clear step-by-step explainer video guiding patients to connect directly with specialists online."
-      }
-    }
-  ],
+  // الفيديوهات تُعرض الآن من index.html (#customVideoGrid) برابط يوتيوب
+  videos: [],
 
   analytics: {
     before: {

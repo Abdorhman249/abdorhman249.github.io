@@ -433,7 +433,9 @@
   }
 
   function renderVideos() {
-    $("#videoGrid").innerHTML = DATA.videos
+    const grid = $("#videoGrid");
+    if (!grid) return;
+    grid.innerHTML = DATA.videos
       .map(
         (v) => `
         <article class="video-card" data-open-video="${esc(v.id)}">
