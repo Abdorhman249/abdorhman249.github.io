@@ -1114,10 +1114,73 @@
     els.forEach((el) => io.observe(el));
   }
 
+  // Live data: يقرأ آخر نسخة منشورة من GitHub مباشرة بدون انتظار كاش GitHub Pages
+  // اسم المستودع يُستنتج من رابط github.io، ومع دومين خاص يُكتب في:
+  // <meta name="live-data-repo" content="username/repo">
+  function liveRepo() {
+    const meta = $('meta[name="live-data-repo"]');
+    if (meta && meta.content.trim()) return meta.content.trim();
+    const m = location.hostname.match(/^([\w-]+)\.github\.io$/i);
+    if (!m) return null;
+    const first = location.pathname.split("/")[1] || "";
+    return `${m[1]}/${first && !first.includes(".") ? first : location.hostname}`;
+  }
+
+  function initLiveData() {
+    const repo = liveRepo();
+    if (!repo || /[?&]preview=1/.test(location.search)) return;
+
+    // صورة رُفعت للتو ولم تصل إلى GitHub Pages بعد: اعرضها من المستودع مباشرة
+    document.addEventListener("error", (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.rawTried) return;
+      const src = img.getAttribute("src") || "";
+      if (!src.startsWith("assets/uploads/")) return;
+      img.dataset.rawTried = "1";
+      img.src = `https://raw.githubusercontent.com/${repo}/HEAD/${src}`;
+    }, true);
+
+    let last = JSON.stringify(DATA);
+    let lastCheck = 0;
+    async function refresh() {
+      if (document.hidden || Date.now() - lastCheck < 30000) return;
+      lastCheck = Date.now();
+      const previous = DATA;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/contents/data.js?_=${Date.now()}`, {
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github.raw+json" }
+        });
+        if (!res.ok) return; // تبقى نسخة data.js العادية ظاهرة
+        const txt = await res.text();
+        const next = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+        if (!next || !next.profile || !next.i18n) return;
+        const json = JSON.stringify(next);
+        if (json === last) return;
+        DATA = next;
+        if (state.brandIndex >= DATA.brands.length) state.brandIndex = 0;
+        applyTheme();
+        applyLanguage();
+        last = json;
+      } catch (_) {
+        if (DATA !== previous) {
+          DATA = previous;
+          applyTheme();
+          applyLanguage();
+        }
+      }
+    }
+    refresh();
+    // GitHub يسمح بـ 60 طلباً في الساعة لكل زائر
+    setInterval(refresh, 120000);
+    document.addEventListener("visibilitychange", refresh);
+  }
+
   // Init
   bindEvents();
   applyTheme();
   applyLanguage();
   startRoleRotator();
   initReveal();
+  initLiveData();
 })();
