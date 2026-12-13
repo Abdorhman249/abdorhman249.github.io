@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>لوحة التحكم | عبد الرحمن حامد</title>
+<style>
+:root{--bg:#0b0c10;--panel:#12141b;--card:#171a23;--line:rgba(255,255,255,.09);--text:#f2f0ea;--mut:#9aa1b2;--gold:#e6b84c;--red:#ef4444;--green:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,Tahoma,system-ui,sans-serif;font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.7rem 1rem;background:rgba(11,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:1rem;margin:0 .5rem 0 0}
+.top .sp{flex:1}
+.btn{padding:.5rem .95rem;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:.85rem}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--gold);color:#111;border-color:var(--gold)}
+.btn.dng{color:#f87171}
+.btn.sm{padding:.25rem .6rem;font-size:.78rem}
+#q{padding:.5rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--card);min-width:190px}
+.wrap{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 60px)}
+nav{border-inline-end:1px solid var(--line);padding:.8rem;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto}
+nav button{display:block;width:100%;text-align:start;padding:.55rem .8rem;margin-bottom:.25rem;border:0;border-radius:9px;background:transparent;cursor:pointer;color:var(--mut);font-weight:600}
+nav button.on{background:var(--card);color:var(--gold)}
+main{padding:1.2rem;max-width:980px}
+main h2{margin:.2rem 0 1rem}
+.grp{display:grid;gap:.7rem}
+.grp .grp{padding:.8rem;border:1px dashed var(--line);border-radius:12px}
+.fld{display:grid;gap:.3rem}
+.fld>span{font-size:.78rem;color:var(--mut);font-weight:700}
+input[type=text],input[type=number],input[type=url],textarea,select{width:100%;padding:.55rem .7rem;border-radius:9px;border:1px solid var(--line);background:#0e1016}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{resize:vertical;min-height:44px}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.bi small{color:var(--mut);font-size:.7rem}
+.item{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:.6rem}
+.item>summary{display:flex;align-items:center;gap:.5rem;padding:.65rem .8rem;cursor:pointer;list-style:none;font-weight:700}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item>.body{padding:.2rem .9rem .9rem}
+.item img.th{width:34px;height:34px;object-fit:cover;border-radius:7px;background:#000}
+.img{display:flex;gap:.6rem;align-items:center}
+.img img{width:74px;height:74px;object-fit:contain;background:#05060a;border:1px solid var(--line);border-radius:10px;flex:none}
+.img .c{flex:1;display:grid;gap:.4rem}
+.color{display:flex;gap:.5rem}
+.color input[type=color]{width:46px;height:38px;border:1px solid var(--line);border-radius:9px;background:none;padding:2px}
+.warn{color:#fbbf24;font-size:.75rem}
+.bad{color:#f87171;font-size:.75rem}
+.hint{color:var(--mut);font-size:.75rem;margin:-.2rem 0 .8rem}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:#111;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.steps{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;line-height:1.9}
+.steps b{color:var(--gold)}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;max-height:none;border:0;border-bottom:1px solid var(--line)}nav button{width:auto;white-space:nowrap}.bi{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>⚙ لوحة التحكم</h1>
+  <input id="q" type="text" placeholder="🔍 بحث داخل القسم..." />
+  <span class="sp"></span>
+  <button class="btn" id="bPreview">👁 معاينة الموقع</button>
+  <button class="btn" id="bImport">⬆ استيراد data.js</button>
+  <button class="btn pri" id="bExport">⬇ تنزيل data.js للنشر</button>
+  <button class="btn dng" id="bReset">↺ تجاهل المسودة</button>
+  <input type="file" id="fImport" accept=".js,.json" hidden />
+  <input type="file" id="fImg" accept="image/*" hidden />
+</div>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<datalist id="fonts"><option>Cairo</option><option>Tajawal</option><option>Almarai</option><option>IBM Plex Sans Arabic</option><option>Noto Kufi Arabic</option><option>Changa</option><option>El Messiri</option><option>Readex Pro</option><option>Montserrat</option><option>Plus Jakarta Sans</option><option>Inter</option><option>Poppins</option><option>Outfit</option><option>Sora</option><option>Space Grotesk</option><option>Playfair Display</option></datalist>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const DRAFT = "abdo_admin_draft_v1", PREVIEW = "abdo_cms_data_v1";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+let DATA = clone(window.PORTFOLIO_DATA);
+let hasDraft = false;
+try { const d = localStorage.getItem(DRAFT); if (d) { DATA = JSON.parse(d); hasDraft = true; } } catch (_) {}
+let tab = Object.keys(DATA)[0], imgTarget = null;
+
+const SECTIONS = {design:"🎨 التصميم والخطوط والألوان",profile:"👤 الملف الشخصي",social:"🔗 روابط التواصل",journey:"🧭 المسيرة",programs:"🧰 البرامج",aiTools:"🤖 أدوات الذكاء الاصطناعي",skills:"⭐ المهارات",brands:"🏷 الهويات البصرية",logos:"✦ الشعارات",campaigns:"📣 الحملات والبوسترات",photos:"📷 الصور الفوتوغرافية",videos:"🎬 الفيديوهات",analytics:"📈 دراسة النمو",training:"🎓 التدريب",partners:"🤝 الشركاء",inquiryServices:"📝 خدمات نموذج الطلب",timelines:"⏱ الأطر الزمنية",i18n:"🔤 كل النصوص (عربي/English)"};
+const LBL = {ar:"العربية",en:"English",title:"العنوان",name:"الاسم",label:"التسمية",src:"الصورة",image:"الصورة",logo:"الشعار",cat:"التصنيف (مفتاح)",category:"التصنيف",client:"الجهة / العميل",role:"الدور",roles:"الأدوار المتحركة",desc:"الوصف",caption:"الوصف المختصر",subtitle:"وصف قصير",youtubeId:"رابط اليوتيوب",id:"المعرّف",email:"البريد الإلكتروني",phone:"الهاتف",handle:"اسم المستخدم",whatsappNumber:"رقم واتساب (بدون +)",heroPortrait:"صورة الواجهة الرئيسية",closingPortrait:"صورة قسم التواصل",experienceYears:"سنوات الخبرة",arFont:"الخط العربي",enDisplayFont:"خط العناوين (EN)",enBodyFont:"خط النص (EN)",accentDark:"اللون الرئيسي (ليلي)",accentLight:"اللون الرئيسي (نهاري)",bgDark:"لون الخلفية (ليلي)",bgLight:"لون الخلفية (نهاري)",heroGapRem:"المسافة بين عنوان الواجهة والدور",defaultTheme:"الوضع الافتراضي (dark/light)",behance:"Behance",linkedin:"LinkedIn",facebook:"Facebook",tiktok:"TikTok",whatsapp:"WhatsApp",color:"اللون",level:"النسبة %",note:"ملاحظة",short:"الاختصار",slogan:"الشعار اللفظي",sector:"القطاع",altName:"الاسم البديل",palette:"الألوان",mockups:"التطبيقات",url:"الرابط",link:"الرابط"};
+const L = (k) => LBL[k] || k;
+const isImgKey = (k) => /^(src|image|img|logo|thumb|thumbnail|poster|cover|photo|icon|heroPortrait|closingPortrait)$/i.test(k) || /(src|portrait)$/i.test(k);
+const isColor = (v) => /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v);
+const getP = (p) => p.reduce((o, k) => o[k], DATA);
+const setP = (p, v) => { getP(p.slice(0, -1))[p[p.length - 1]] = v; };
+const ytId = (s) => { s = String(s).trim(); const m = s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : s; };
+const att = (p) => `data-p='${esc(JSON.stringify(p))}'`;
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200);}
+let saveT;
+function save(){
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    const json = JSON.stringify(DATA);
+    try { localStorage.setItem(DRAFT, json); localStorage.setItem(PREVIEW, json); hasDraft = true; }
+    catch (_) { toast("⚠ المسودة كبيرة جداً — استخدم مسارات الصور بدل الرفع المباشر"); }
+  }, 250);
+}
+
+// ---------- rendering ----------
+const fld = (k, inner, extra = "") => `<label class="fld"><span>${esc(L(k))}</span>${inner}${extra}</label>`;
+function leaf(v, p, k) {
+  if (typeof v === "boolean") return fld(k, `<input type="checkbox" ${att(p)} data-t="bool" ${v ? "checked" : ""}>`);
+  if (typeof v === "number") return fld(k, `<input type="number" step="any" ${att(p)} data-t="num" value="${v}">`);
+  v = v == null ? "" : String(v);
+  if (k === "youtubeId") {
+    const ok = /^[\w-]{11}$/.test(v);
+    return fld(k, `<input type="text" dir="ltr" ${att(p)} data-t="yt" value="${esc(v)}" placeholder="الصق رابط يوتيوب كاملاً">` +
+      (ok ? `<img src="https://i.ytimg.com/vi/${esc(v)}/hqdefault.jpg" style="width:160px;border-radius:8px;margin-top:.3rem">` : `<span class="bad">⚠ الرابط/المعرّف غير صالح — الفيديو لن يظهر في الموقع</span>`));
+  }
+  if (isImgKey(k)) {
+    const big = v.startsWith("data:") && v.length > 400000;
+    return `<div class="fld"><span>${esc(L(k))}</span><div class="img"><img src="${esc(v)}" onerror="this.style.opacity=.25" alt=""><div class="c">
+      <input type="text" dir="ltr" ${att(p)} data-t="str" value="${v.startsWith("data:") ? "(صورة مرفوعة من الجهاز)" : esc(v)}" ${v.startsWith("data:") ? "readonly" : ""} placeholder="assets/اسم-الصورة.jpg أو رابط">
+      <div><button class="btn sm" data-up='${esc(JSON.stringify(p))}'>⬆ رفع صورة من الجهاز</button>
+      ${v.startsWith("data:") ? `<button class="btn sm" data-clr='${esc(JSON.stringify(p))}'>مسح</button>` : ""}</div>
+      ${big ? `<span class="warn">⚠ الصورة كبيرة؛ الأفضل رفعها في مجلد assets وكتابة مسارها</span>` : ""}</div></div></div>`;
+  }
+  if (isColor(v)) return fld(k, `<div class="color"><input type="color" ${att(p)} data-t="color" value="${v.slice(0, 7)}"><input type="text" dir="ltr" ${att(p)} data-t="colorTxt" value="${esc(v)}"></div>`);
+  const font = /font$/i.test(k) ? ' list="fonts"' : "";
+  if (v.length > 70 || v.includes("\n")) return fld(k, `<textarea ${att(p)} data-t="str" rows="${Math.min(6, Math.ceil(v.length / 60) + 1)}">${esc(v)}</textarea>`);
+  return fld(k, `<input type="text" ${att(p)} data-t="str"${font} value="${esc(v)}" ${/^(email|phone|handle|url|link|behance|linkedin|facebook|tiktok|whatsapp.*)$/i.test(k) ? 'dir="ltr"' : ""}>`);
+}
+const title = (it, i) => { const g = (o) => o && (o.ar || o); const t = g(it.title) || g(it.name) || g(it.label) || (typeof it.ar === "string" && it.ar) || it.id; return (typeof t === "string" && t) || "عنصر " + (i + 1); };
+const thumb = (it) => { const k = Object.keys(it).find((x) => isImgKey(x) && typeof it[x] === "string" && it[x]); if (k) return `<img class="th" src="${esc(it[k])}" alt="">`; if (it.youtubeId) return `<img class="th" src="https://i.ytimg.com/vi/${esc(it.youtubeId)}/default.jpg" alt="">`; return ""; };
+function render(v, p, k) {
+  if (Array.isArray(v)) {
+    if (v.every((x) => typeof x === "string")) return fld(k, `<textarea ${att(p)} data-t="lines" rows="${Math.min(9, v.length + 1)}">${esc(v.join("\n"))}</textarea>`, `<small style="color:var(--mut)">كل سطر = عنصر</small>`);
+    return `<div>${v.map((it, i) => `<details class="item"><summary>${typeof it === "object" ? thumb(it) : ""}<span class="t">${esc(typeof it === "object" ? title(it, i) : it)}</span>
+      <button class="btn sm" data-act="up" ${att(p.concat(i))}>↑</button><button class="btn sm" data-act="down" ${att(p.concat(i))}>↓</button><button class="btn sm" data-act="dup" ${att(p.concat(i))}>⧉</button><button class="btn sm dng" data-act="del" ${att(p.concat(i))}>✕</button></summary>
+      <div class="body">${render(it, p.concat(i), String(i))}</div></details>`).join("")}<button class="btn sm" data-add='${esc(JSON.stringify(p))}'>＋ إضافة عنصر</button></div>`;
+  }
+  if (v && typeof v === "object") {
+    const ks = Object.keys(v);
+    if (ks.length && ks.every((x) => x === "ar" || x === "en") && ks.every((x) => typeof v[x] === "string")) {
+      const f = (c) => { const s = v[c]; const area = s.length > 60 || s.includes("\n"); return `<div class="fld"><small>${L(c)}</small>${area ? `<textarea ${att(p.concat(c))} data-t="str" rows="3" ${c === "en" ? 'dir="ltr"' : ""}>${esc(s)}</textarea>` : `<input type="text" ${att(p.concat(c))} data-t="str" ${c === "en" ? 'dir="ltr"' : ""} value="${esc(s)}">`}</div>`; };
+      return `<div class="fld"><span>${esc(L(k))}</span><div class="bi">${f("ar")}${f("en")}</div></div>`;
+    }
+    return `<div class="grp">${ks.map((x) => render(v[x], p.concat(x), x)).join("")}</div>`;
+  }
+  return leaf(v, p, k);
+}
+function blank(v, k) {
+  if (Array.isArray(v)) return [];
+  if (v && typeof v === "object") { const o = {}; for (const x in v) o[x] = blank(v[x], x); return o; }
+  if (typeof v === "number") return 0;
+  if (typeof v === "boolean") return false;
+  return k === "id" ? "item-" + Date.now().toString(36) : "";
+}
+function view() {
+  $("#nav").innerHTML = Object.keys(DATA).map((k) => `<button data-tab="${k}" class="${k === tab ? "on" : ""}">${SECTIONS[k] || k}</button>`).join("");
+  const warn = hasDraft ? `<div class="steps" style="border-color:#fbbf24">لديك <b>تعديلات غير منشورة</b> (محفوظة تلقائياً في هذا المتصفح). للنشر: اضغط «تنزيل data.js» ثم ارفعه مكان الملف القديم.</div>` : "";
+  const how = tab === Object.keys(DATA)[0] ? `<div class="steps"><b>طريقة العمل:</b> 1) عدّل أي شيء ← يُحفظ تلقائياً. 2) «معاينة الموقع» لترى النتيجة. 3) «تنزيل data.js» ثم ارفعه إلى الاستضافة مكان الملف القديم (وغيّر رقم <b>?v=</b> في index.html). الصور: ارفعها في مجلد <b>assets</b> واكتب مسارها، أو استخدم «رفع صورة».</div>` : "";
+  $("#main").innerHTML = `${warn}${how}<h2>${SECTIONS[tab] || tab}</h2>${render(DATA[tab], [tab], tab)}`;
+  $("#q").value = "";
+}
+
+// ---------- events ----------
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-tab],[data-act],[data-add],[data-up],[data-clr]");
+  if (!t) return;
+  if (t.dataset.tab) { tab = t.dataset.tab; view(); window.scrollTo(0, 0); return; }
+  if (t.dataset.act) {
+    e.preventDefault();
+    const p = JSON.parse(t.dataset.p), i = p[p.length - 1], arr = getP(p.slice(0, -1));
+    if (t.dataset.act === "del") { if (!confirm("حذف هذا العنصر؟")) return; arr.splice(i, 1); }
+    if (t.dataset.act === "dup") { const c = clone(arr[i]); if (c && c.id) c.id += "-copy"; arr.splice(i + 1, 0, c); }
+    if (t.dataset.act === "up" && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+    if (t.dataset.act === "down" && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+    save(); const open = [...document.querySelectorAll("details[open]")].length; view(); return;
+  }
+  if (t.dataset.add) { const p = JSON.parse(t.dataset.add), arr = getP(p); arr.push(arr.length ? blank(arr[arr.length - 1]) : {}); save(); view(); toast("تمت الإضافة في آخر القائمة"); return; }
+  if (t.dataset.up) { imgTarget = JSON.parse(t.dataset.up); $("#fImg").click(); return; }
+  if (t.dataset.clr) { setP(JSON.parse(t.dataset.clr), ""); save(); view(); }
+});
+document.addEventListener("input", (e) => {
+  const el = e.target, ds = el.dataset;
+  if (!ds || !ds.p) return;
+  const p = JSON.parse(ds.p); let v = el.value;
+  if (ds.t === "num") v = parseFloat(v) || 0;
+  else if (ds.t === "bool") v = el.checked;
+  else if (ds.t === "lines") v = v.split("\n").map((x) => x.trim()).filter(Boolean);
+  else if (ds.t === "yt") v = ytId(v);
+  else if (ds.t === "color") { const tx = el.parentElement.querySelector("[data-t=colorTxt]"); tx.value = v; }
+  setP(p, v); save();
+});
+document.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.t === "yt") view(); });
+$("#nav").addEventListener("click", () => {});
+$("#q").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#main details.item").forEach((d) => { const m = !q || d.textContent.toLowerCase().includes(q) || [...d.querySelectorAll("input,textarea")].some((i) => i.value.toLowerCase().includes(q)); d.style.display = m ? "" : "none"; if (q && m) d.open = true; });
+  document.querySelectorAll("#main > .grp > .fld, #main .grp > .fld").forEach((f) => { const m = !q || f.textContent.toLowerCase().includes(q) || [...f.querySelectorAll("input,textarea")].some((i) => i.value.toLowerCase().includes(q)); f.style.display = m ? "" : "none"; });
+});
+
+// image upload -> resized data URL
+$("#fImg").addEventListener("change", (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f || !imgTarget) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    if (f.type === "image/svg+xml") { setP(imgTarget, fr.result); save(); view(); return; }
+    const im = new Image();
+    im.onload = () => {
+      const max = 1600, r = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement("canvas"); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      const png = f.type === "image/png";
+      setP(imgTarget, png ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", .85));
+      save(); view(); toast("تم رفع الصورة");
+    };
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(f);
+});
+
+// toolbar
+$("#bPreview").onclick = () => { localStorage.setItem(PREVIEW, JSON.stringify(DATA)); window.open("index.html?preview=1", "_blank"); };
+$("#bExport").onclick = () => {
+  const bad = (DATA.videos || []).filter((v) => !/^[\w-]{11}$/.test(v.youtubeId || "")).length;
+  if (bad && !confirm(`يوجد ${bad} فيديو بدون رابط يوتيوب صحيح (لن يظهر). متابعة التنزيل؟`)) return;
+  const txt = "window.PORTFOLIO_DATA = " + JSON.stringify(DATA, null, 2) + ";\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/javascript" })); a.download = "data.js"; a.click();
+  toast("تم تنزيل data.js — ارفعه إلى الاستضافة");
+};
+$("#bImport").onclick = () => $("#fImport").click();
+$("#fImport").addEventListener("change", (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      let t = fr.result.trim(); const i = t.indexOf("{"), j = t.lastIndexOf("}");
+      DATA = JSON.parse(t.slice(i, j + 1));
+      tab = Object.keys(DATA)[0]; save(); view(); toast("تم الاستيراد");
+    } catch (_) {
+      try { const w = {}; new Function("window", fr.result)(w); DATA = w.PORTFOLIO_DATA; tab = Object.keys(DATA)[0]; save(); view(); toast("تم الاستيراد"); }
+      catch (__) { alert("تعذّر قراءة الملف"); }
+    }
+  };
+  fr.readAsText(f);
+});
+$("#bReset").onclick = () => {
+  if (!confirm("تجاهل كل التعديلات غير المنشورة والرجوع لملف data.js الحالي؟")) return;
+  try { localStorage.removeItem(DRAFT); localStorage.removeItem(PREVIEW); } catch (_) {}
+  DATA = clone(window.PORTFOLIO_DATA); hasDraft = false; tab = Object.keys(DATA)[0]; view();
+};
+view();
+})();
+</script>
+</body>
+</html>
